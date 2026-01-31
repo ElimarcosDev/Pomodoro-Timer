@@ -8,12 +8,12 @@
     
     <style>
         :root {
-            --bg-color: #0d1117;
-            --primary: #ff4757;
-            --secondary: #30363d;
-            --text: #ffffff;
-            --blue: #3b82f6;
-            --green: #2ed573;
+            --bg-color: #0b0e11; /* Fundo grafite escuro da imagem */
+            --primary: #ba000d;  /* Vermelho escuro/fechado */
+            --secondary: #30363d; /* Cinza azulado dos botões */
+            --text: #e1e1e1;
+            --blue: #1a4d8c;
+            --green: #1b5e20;
         }
 
         body {
@@ -35,54 +35,45 @@
             padding: 20px;
         }
 
-        /* Abas Superiores */
+        /* Abas Superiores Estilo Botão Inteiro */
         .tabs {
             display: flex;
             justify-content: center;
             gap: 10px;
             margin-bottom: 30px;
-            background: rgba(255, 255, 255, 0.03);
             padding: 8px;
-            border-radius: 20px;
         }
 
         .tab-btn {
             flex: 1;
             background: transparent;
             border: none;
-            color: #666;
-            font-size: 0.85rem;
-            font-weight: 800;
+            color: #888;
+            font-size: 0.8rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             cursor: pointer;
             transition: all 0.2s ease;
-            padding: 18px 10px; 
-            border-radius: 14px;
-            display: block;
-        }
-
-        .tab-btn:hover {
-            background: rgba(255, 255, 255, 0.05);
-            color: #ccc;
+            padding: 15px 5px; 
+            border-radius: 12px;
         }
 
         .tab-btn.active {
             color: white;
             background: var(--primary);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
         .timer-display {
             font-size: clamp(8rem, 25vw, 13rem);
-            font-weight: 900;
+            font-weight: 800;
             line-height: 1;
             margin: 10px 0 30px 0;
+            color: #e2e2e2; /* Cor levemente off-white da imagem */
             font-variant-numeric: tabular-nums;
-            letter-spacing: -4px;
+            letter-spacing: -2px;
         }
 
-        /* Botões de Controle */
         .controls-group {
             display: flex;
             justify-content: center;
@@ -91,10 +82,10 @@
         }
 
         .btn {
-            padding: 22px 45px;
-            font-size: 1.2rem;
-            font-weight: 800;
-            border-radius: 20px;
+            padding: 20px 45px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 18px;
             border: none;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -104,22 +95,20 @@
         .start-btn {
             background-color: var(--primary);
             color: white;
-            min-width: 240px;
-            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.2);
+            min-width: 220px;
         }
 
         .reset-btn {
             background-color: var(--secondary);
             color: #c9d1d9;
-            min-width: 100px;
+            min-width: 90px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+        .btn:hover { filter: brightness(1.2); }
 
-        /* Controles Extras */
         .extra-controls {
             display: flex;
             flex-direction: column;
@@ -128,40 +117,31 @@
         }
 
         .sub-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #8b949e;
-            padding: 12px 35px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #666;
+            padding: 10px 25px;
             border-radius: 50px;
             cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 700;
+            font-size: 0.85rem;
+            font-weight: 600;
             transition: 0.3s;
             display: flex;
             align-items: center;
-            gap: 10px;
-            text-transform: uppercase;
-        }
-
-        .sub-btn svg {
-            transition: transform 0.4s ease;
-        }
-
-        .sub-btn:hover svg {
-            transform: rotate(180deg);
+            gap: 8px;
         }
 
         .sub-btn:hover {
-            border-color: var(--primary);
-            color: white;
-            background: rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            background: rgba(255, 255, 255, 0.03);
         }
 
         .counter-info {
-            font-size: 0.8rem;
-            color: #444;
-            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 15px;
             font-weight: 700;
+            text-transform: uppercase;
             letter-spacing: 1px;
         }
     </style>
@@ -180,24 +160,24 @@
         <div class="controls-group">
             <button id="start" class="btn start-btn" onclick="toggleTimer()">Iniciar</button>
             <button class="btn reset-btn" onclick="resetAll()">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
             </button>
         </div>
 
         <div class="extra-controls">
             <button id="config-toggle" class="sub-btn" onclick="switchConfig()">
                 MODO
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
                 </svg>
             </button>
             
             <button id="stopwatch-toggle" class="sub-btn" onclick="enableStopwatch()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                CRONÔMETRO LIVRE
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Cronômetro Livre
             </button>
             
-            <div class="counter-info" id="pomodoro-counter">CICLO: 1 / 4</div>
+            <div class="counter-info" id="pomodoro-counter">Ciclo: 1 / 4</div>
         </div>
     </div>
 
@@ -232,12 +212,14 @@
                 secs = timeLeft % 60;
                 const activeTab = document.getElementById('tab-' + currentPhase);
                 if(activeTab) activeTab.classList.add('active');
-                root.style.setProperty('--primary', currentPhase === 'focus' ? '#ff4757' : 'var(--green)');
+                
+                if (currentPhase === 'focus') root.style.setProperty('--primary', '#ba000d');
+                else root.style.setProperty('--primary', '#1b5e20');
             }
             
             const timeString = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
             timerDisplay.textContent = timeString;
-            counterDisplay.textContent = `CICLO: ${focusCount} / 4`;
+            counterDisplay.textContent = `Ciclo: ${focusCount} / 4`;
         }
 
         function changePhase(phase) {
@@ -294,7 +276,7 @@
         function handleEnd() {
             stopTimer();
             if (currentPhase === 'focus') {
-                if (focusCount >= 4) { // Mudado de 8 para 4
+                if (focusCount >= 4) {
                     currentPhase = 'long';
                     focusCount = 1;
                 } else {
