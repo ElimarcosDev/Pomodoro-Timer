@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro</title>
+    <link rel="icon" type="image/png" href="https://images.vexels.com/media/users/3/185310/isolated/lists/06689dffb5be50454cfaf0cfb6f069ed-tomate-vegetal-plano.png">
+    
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --primary: #ff4757;
+            --secondary: #30363d;
+            --text: #ffffff;
+            --blue: #3b82f6;
+            --green: #2ed573;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: background 0.3s ease;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        /* Abas Superiores */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px;
+            border-radius: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #666;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 18px 10px; 
+            border-radius: 14px;
+            display: block;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ccc;
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-display {
+            font-size: clamp(8rem, 25vw, 13rem);
+            font-weight: 900;
+            line-height: 1;
+            margin: 10px 0 30px 0;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -4px;
+        }
+
+        /* Botões de Controle */
+        .controls-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 22px 45px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .start-btn {
+            background-color: var(--primary);
+            color: white;
+            min-width: 240px;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.2);
+        }
+
+        .reset-btn {
+            background-color: var(--secondary);
+            color: #c9d1d9;
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        /* Controles Extras */
+        .extra-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sub-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #8b949e;
+            padding: 12px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        .sub-btn svg {
+            transition: transform 0.4s ease;
+        }
+
+        .sub-btn:hover svg {
+            transform: rotate(180deg);
+        }
+
+        .sub-btn:hover {
+            border-color: var(--primary);
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .counter-info {
+            font-size: 0.8rem;
+            color: #444;
+            margin-top: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn" id="tab-short" onclick="changePhase('short')">Pausa</button>
+            <button class="tab-btn active" id="tab-focus" onclick="changePhase('focus')">Foco</button>
+            <button class="tab-btn" id="tab-long" onclick="changePhase('long')">Longa</button>
+        </div>
+
+        <div class="timer-display" id="timer">30:00</div>
+
+        <div class="controls-group">
+            <button id="start" class="btn start-btn" onclick="toggleTimer()">Iniciar</button>
+            <button class="btn reset-btn" onclick="resetAll()">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            </button>
+        </div>
+
+        <div class="extra-controls">
+            <button id="config-toggle" class="sub-btn" onclick="switchConfig()">
+                MODO
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
+                </svg>
+            </button>
+            
+            <button id="stopwatch-toggle" class="sub-btn" onclick="enableStopwatch()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                CRONÔMETRO LIVRE
+            </button>
+            
+            <div class="counter-info" id="pomodoro-counter">CICLO: 1 / 4</div>
+        </div>
+    </div>
+
+    <script>
+        const configs = {
+            extended: { focus: 30, short: 8, long: 20 },
+            classic: { focus: 25, short: 5, long: 15 }
+        };
+
+        let currentSet = 'extended';
+        let currentPhase = 'focus'; 
+        let timeLeft = configs[currentSet][currentPhase] * 60;
+        let stopwatchTime = 0;
+        let timerId = null;
+        let focusCount = 1;
+
+        const timerDisplay = document.getElementById('timer');
+        const startBtn = document.getElementById('start');
+        const counterDisplay = document.getElementById('pomodoro-counter');
+
+        function updateUI() {
+            let mins, secs;
+            const root = document.documentElement;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            if (currentPhase === 'stopwatch') {
+                mins = Math.floor(stopwatchTime / 60);
+                secs = stopwatchTime % 60;
+                root.style.setProperty('--primary', 'var(--blue)');
+            } else {
+                mins = Math.floor(timeLeft / 60);
+                secs = timeLeft % 60;
+                const activeTab = document.getElementById('tab-' + currentPhase);
+                if(activeTab) activeTab.classList.add('active');
+                root.style.setProperty('--primary', currentPhase === 'focus' ? '#ff4757' : 'var(--green)');
+            }
+            
+            const timeString = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            timerDisplay.textContent = timeString;
+            counterDisplay.textContent = `CICLO: ${focusCount} / 4`;
+        }
+
+        function changePhase(phase) {
+            stopTimer();
+            currentPhase = phase;
+            timeLeft = configs[currentSet][currentPhase] * 60;
+            updateUI();
+        }
+
+        function switchConfig() {
+            stopTimer();
+            currentSet = (currentSet === 'extended') ? 'classic' : 'extended';
+            timeLeft = configs[currentSet][currentPhase] * 60;
+            updateUI();
+        }
+
+        function enableStopwatch() {
+            stopTimer();
+            currentPhase = 'stopwatch';
+            stopwatchTime = 0;
+            updateUI();
+        }
+
+        function toggleTimer() {
+            if (timerId) stopTimer();
+            else startTimer();
+        }
+
+        function startTimer() {
+            startBtn.textContent = 'Pausar';
+            timerId = setInterval(() => {
+                if (currentPhase === 'stopwatch') stopwatchTime++;
+                else {
+                    timeLeft--;
+                    if (timeLeft <= 0) handleEnd();
+                }
+                updateUI();
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerId);
+            timerId = null;
+            startBtn.textContent = 'Iniciar';
+        }
+
+        function resetAll() {
+            stopTimer();
+            if (currentPhase === 'stopwatch') stopwatchTime = 0;
+            else timeLeft = configs[currentSet][currentPhase] * 60;
+            updateUI();
+        }
+
+        function handleEnd() {
+            stopTimer();
+            if (currentPhase === 'focus') {
+                if (focusCount >= 4) { // Mudado de 8 para 4
+                    currentPhase = 'long';
+                    focusCount = 1;
+                } else {
+                    currentPhase = 'short';
+                    focusCount++;
+                }
+            } else {
+                currentPhase = 'focus';
+            }
+            timeLeft = configs[currentSet][currentPhase] * 60;
+            updateUI();
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
